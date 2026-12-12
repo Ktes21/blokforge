@@ -26,6 +26,14 @@ return [
         'mimes' => ['jpg', 'jpeg', 'png', 'webp'],
     ],
 
+    // Demo stand: when enabled, the package serves /blokforge-demo with
+    // every block rendered from sample data, switchable between three
+    // test themes (default, dark accent, narrow). For development only.
+    'demo' => [
+        'enabled' => false,
+        'route' => 'blokforge-demo',
+    ],
+
     'preview' => [
         'width' => 1200,
     ],

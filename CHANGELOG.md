@@ -5,6 +5,13 @@ listed per block so projects can diff their template overrides.
 
 ## [Unreleased]
 
+- Stage 1 completed in code: preview engine (schema pipeline + fresh-photo
+  token substitution `cbpv.invalid`, tokens rejected on save), media
+  uploads with visible validation errors, path-based storage with URL
+  resolver and photo-slot size warnings, demo stand "all blocks" with
+  three test themes (default / dark / narrow) behind `constructor.demo`,
+  CSS lint test (no global selectors in the front theme).
+
 - Owner's per-block editor spec applied (2026-12-12): GrodnoSTO contributes
   only the data format — all styles are written from scratch in the base
   theme. Per-block editable fields redefined: intro button has its own

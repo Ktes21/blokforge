@@ -1,6 +1,6 @@
 # Roadmap
 
-- **Stage 1 — core extraction (in progress, 2026-12-12): all 35 definitions, the schema sync engine and the editor save are in; remaining — preview engine polish, media/photo-slot enforcement, demo stand.**
+- **Stage 1 — core extraction (in progress, 2026-12-12): all 35 definitions, the schema sync engine and the editor save are in; preview engine, media with slot warnings and the demo stand are in (2026-12-12); remaining — run the test suite and the demo on a real Laravel stand (no PHP in the authoring environment) and fix what the runs surface.**
   Original scope: registry, editor, preview engine, renderer,
   block storage + media with photo slots, data migrations. First definitions:
   `intro`, `text`, `contacts` (contacts = merged contacts+map / contacts+photo).

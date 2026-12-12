@@ -68,6 +68,10 @@ class ConstructorServiceProvider extends ServiceProvider
         $this->loadViewsFrom(__DIR__.'/../resources/views', 'blokforge');
         $this->loadRoutesFrom(__DIR__.'/../routes/admin.php');
 
+        if (config('constructor.demo.enabled')) {
+            $this->loadRoutesFrom(__DIR__.'/../routes/demo.php');
+        }
+
         $this->publishes([
             __DIR__.'/../config/constructor.php' => config_path('constructor.php'),
         ], 'blokforge-config');

@@ -45,6 +45,12 @@ class EditorController extends Controller
     {
         $model = $this->carrier($carrier, $id);
         $payload = (array) $request->input('blocks', []);
+
+        // Preview tokens (cbpv.invalid) are a preview-only mechanism and
+        // must never reach stored data.
+        if (str_contains((string) json_encode($payload), 'cbpv.invalid')) {
+            abort(422, 'Preview photo tokens cannot be saved; upload the photo first.');
+        }
         $keptIds = [];
 
         DB::transaction(function () use ($model, $payload, &$keptIds) {

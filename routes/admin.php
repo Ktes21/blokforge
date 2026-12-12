@@ -1,6 +1,7 @@
 <?php
 
 use BlokForge\Blocks\Editor\EditorController;
+use BlokForge\Blocks\Media\MediaController;
 use BlokForge\Blocks\Preview\PreviewController;
 use Illuminate\Support\Facades\Route;
 
@@ -13,4 +14,5 @@ Route::prefix(config('constructor.admin.prefix', 'admin/constructor'))
         Route::get('{carrier}/{id}/blocks', [EditorController::class, 'edit'])->name('editor');
         Route::post('{carrier}/{id}/blocks', [EditorController::class, 'update'])->name('editor.update');
         Route::post('preview', [PreviewController::class, 'show'])->name('preview');
+        Route::post('media', [MediaController::class, 'store'])->name('media.store');
     });
