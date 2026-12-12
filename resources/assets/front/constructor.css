@@ -1,0 +1,62 @@
+/* BlokForge base theme. Rules live ONLY inside .cb-* selectors:
+   no global selectors, ever (a package stylesheet must not restyle the site).
+   Theming level 1: projects override the --cb-* variables below. */
+:root {
+    --cb-font-family: inherit;
+    --cb-color-text: #1e1e1e;
+    --cb-color-muted: #525252;
+    --cb-color-accent: #295eff;
+    --cb-color-danger: #f04840;
+    --cb-color-surface: #ffffff;
+    --cb-color-surface-alt: #f4f4f4;
+    --cb-radius: 8px;
+    --cb-radius-lg: 12px;
+    --cb-container: 1400px;
+    --cb-section-gap: 50px;
+    --cb-btn-padding: 12px 20px;
+    --cb-btn-font-size: 14px;
+}
+
+.cb-btn {
+    display: inline-block;
+    padding: var(--cb-btn-padding);
+    font-size: var(--cb-btn-font-size);
+    font-weight: 700;
+    color: #fff;
+    background: var(--cb-color-accent);
+    border: 0;
+    border-radius: var(--cb-radius);
+    cursor: pointer;
+    text-decoration: none;
+}
+
+/* Spacing system: title->content 30, elements 20, card padding 30/20, radius 8.
+   Tablet: cards 2 per row. Phone: 1 per row. Photo slots keep proportions. */
+.cb-intro {
+    display: flex;
+    gap: 20px;
+    max-width: var(--cb-container);
+    margin: 0 auto var(--cb-section-gap);
+    background: var(--cb-color-surface-alt);
+    border-radius: var(--cb-radius);
+    font-family: var(--cb-font-family);
+    color: var(--cb-color-text);
+}
+.cb-intro__body { flex: 1; padding: 30px; }
+.cb-intro__title { font-size: 32px; font-weight: 700; margin: 0 0 20px; }
+.cb-intro__text { font-size: 16px; color: var(--cb-color-muted); margin: 0 0 20px; }
+.cb-intro__photo { flex: 0 0 700px; max-width: 50%; }
+.cb-intro__photo img { width: 100%; height: 300px; object-fit: cover; border-radius: var(--cb-radius); display: block; }
+
+.cb-text { max-width: var(--cb-container); margin: 0 auto var(--cb-section-gap); font-family: var(--cb-font-family); color: var(--cb-color-text); font-size: 16px; }
+.cb-text p { margin: 0 0 20px; }
+
+.cb-contacts { display: flex; gap: 20px; max-width: var(--cb-container); margin: 0 auto var(--cb-section-gap); font-family: var(--cb-font-family); color: var(--cb-color-text); }
+.cb-contacts__body { flex: 1; padding: 30px; background: var(--cb-color-surface-alt); border-radius: var(--cb-radius); }
+.cb-contacts__side { flex: 0 0 690px; max-width: 50%; border-radius: var(--cb-radius); overflow: hidden; }
+.cb-contacts__side img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+@media (max-width: 992px) {
+    .cb-intro, .cb-contacts { flex-direction: column; }
+    .cb-intro__photo, .cb-contacts__side { max-width: 100%; flex-basis: auto; }
+}

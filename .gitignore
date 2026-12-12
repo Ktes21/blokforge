@@ -1,0 +1,6 @@
+/vendor
+composer.lock
+.DS_Store
+/.idea
+/.vscode
+*.muse-github-snapshot-sync.json

@@ -1,0 +1,4 @@
+/* BlokForge editor styles. Package file: overwritten on package update.
+   All classes carry the cb-admin- prefix and depend on nothing from the
+   project's admin theme. Editor version is shown in the editor footer. */
+.cb-admin-editor { font-family: inherit; }
