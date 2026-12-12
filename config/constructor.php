@@ -1,9 +1,17 @@
 <?php
 
 return [
-    // Content carriers of the project: model class => label in the editor.
+    // Content carriers of the project: route slug => model class.
+    // Editor URL: /{prefix}/{slug}/{id}/blocks. The slug is passed to the
+    // BlocksSynced event so projects can react per carrier.
     'carriers' => [
-        // App\Models\Page::class => 'Pages',
+        // 'page' => App\Models\Page::class,
+        // 'article' => App\Models\Article::class,
+    ],
+
+    // Labels shown in the editor for each carrier slug.
+    'carrier_labels' => [
+        // 'page' => 'Страницы',
     ],
 
     // Block types allowed per carrier (null = all registered types).

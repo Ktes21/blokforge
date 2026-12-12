@@ -1,6 +1,7 @@
 # Roadmap
 
-- **Stage 1 — core extraction:** registry, editor, preview engine, renderer,
+- **Stage 1 — core extraction (in progress, 2026-12-12): all 35 definitions, the schema sync engine and the editor save are in; remaining — preview engine polish, media/photo-slot enforcement, demo stand.**
+  Original scope: registry, editor, preview engine, renderer,
   block storage + media with photo slots, data migrations. First definitions:
   `intro`, `text`, `contacts` (contacts = merged contacts+map / contacts+photo).
 - **Stage 2 — pilot on the reference project:** visual must not change.
