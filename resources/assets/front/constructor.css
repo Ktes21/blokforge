@@ -122,3 +122,25 @@
 @media (max-width: 640px) {
     .cb-tiles__grid, .cb-services__grid, .cb-photo-desc-row__grid, .cb-reviews__grid, .cb-pricing__grid, .cb-team__grid, .cb-cases__grid { grid-template-columns: 1fr; }
 }
+
+/* --- Owner spec 2026-12-12 additions --- */
+.cb-bg-text, .cb-bg-counter { position: relative; }
+.cb-bg-text__overlay { position: absolute; inset: 0; background: #000; border-radius: var(--cb-radius); pointer-events: none; }
+.cb-bg-text__inner, .cb-bg-counter__inner, .cb-bg-counter__panel { position: relative; }
+.cb-tiles__desc { max-width: var(--cb-container); margin: 0 auto 20px; color: var(--cb-color-muted); }
+.cb-tiles__grid--numbered { counter-reset: cb-tile; }
+.cb-tiles__grid--numbered .cb-tiles__item { counter-increment: cb-tile; }
+.cb-tiles__grid--numbered .cb-tiles__item::before { content: counter(cb-tile); display: block; font-size: 24px; font-weight: 700; color: var(--cb-color-accent); margin-bottom: 12px; }
+.cb-tags { display: flex; gap: 12px; flex-wrap: wrap; }
+.cb-tag { padding: 6px 12px; border-radius: var(--cb-radius); background: var(--cb-color-surface-alt); font-size: 13px; font-weight: 700; }
+.cb-pricing__card--featured { background: var(--cb-pricing-accent, var(--cb-color-accent)); color: #fff; outline: none; }
+.cb-tabs__tab { background: var(--cb-tab-inactive, var(--cb-color-surface-alt)); color: var(--cb-color-text); border: 0; border-radius: var(--cb-radius); padding: 12px 20px; font-weight: 700; cursor: pointer; margin-right: 12px; }
+.cb-tabs__tab--active { background: var(--cb-tab-active, var(--cb-color-accent)); color: #fff; }
+.cb-steps__item--final { border-radius: var(--cb-radius); padding: 20px; color: #fff; }
+.cb-contacts__socials { display: flex; gap: 12px; }
+.cb-social { font-size: 13px; font-weight: 700; color: var(--cb-color-accent); text-transform: capitalize; }
+.cb-cta-form { background-size: cover; background-position: center; }
+.cb-cta-form__form { display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.cb-cta-form__form input[type="text"], .cb-cta-form__form input[type="tel"], .cb-cta-form__form input[type="email"] { padding: 12px; border: 1px solid var(--cb-color-surface-alt); border-radius: var(--cb-radius); }
+.cb-files__ext { margin-left: 12px; font-size: 12px; font-weight: 700; color: var(--cb-color-danger); }
+.cb-promo__photos { display: flex; gap: 20px; }

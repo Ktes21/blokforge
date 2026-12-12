@@ -5,7 +5,7 @@
             <summary>{{ $group['title'] ?? '' }}</summary>
             <ul>
                 @foreach($group['links'] ?? [] as $link)
-                    <li><a href="{{ $link['href'] ?? '#' }}" @if(!empty($link['download'])) download @endif>{{ $link['text'] ?? '' }}</a></li>
+                    <li><a href="{{ $link['href'] ?? '#' }}">{{ $link['text'] ?? '' }}</a></li>
                 @endforeach
             </ul>
         </details>
