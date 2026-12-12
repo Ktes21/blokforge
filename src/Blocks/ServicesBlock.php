@@ -18,14 +18,14 @@ class ServicesBlock extends BlockDefinition
 
     public function description(): string
     {
-        return 'Карточки услуг с картинкой, ценой и кнопкой.';
+        return 'Заголовок секции; у каждой услуги — фон, название, фотография.';
     }
 
     public function fields(): array
     {
         return [
-            ['name' => 'title', 'type' => 'text', 'label' => 'Заголовок', 'rules' => ['nullable', 'string', 'max:255']],
-            ['name' => 'items', 'type' => 'repeater', 'label' => 'Услуги', 'fields' => [['name' => 'image', 'type' => 'image', 'label' => 'Картинка'], ['name' => 'title', 'type' => 'text', 'label' => 'Название'], ['name' => 'text', 'type' => 'textarea', 'label' => 'Описание'], ['name' => 'price', 'type' => 'text', 'label' => 'Цена'], ButtonAction::field()]]
+            ['name' => 'title', 'required' => true, 'type' => 'text', 'label' => 'Заголовок', 'rules' => ['nullable', 'string', 'max:255']],
+            ['name' => 'items', 'type' => 'repeater', 'label' => 'Услуги', 'fields' => [['name' => 'bg_color', 'type' => 'color_alpha', 'label' => 'Фон карточки'], ['name' => 'title', 'required' => true, 'type' => 'text', 'label' => 'Название'], ['name' => 'image', 'required' => true, 'type' => 'image', 'label' => 'Фотография']]]
         ];
     }
 

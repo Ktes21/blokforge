@@ -24,7 +24,7 @@ class LogosBlock extends BlockDefinition
     public function fields(): array
     {
         return [
-            ['name' => 'items', 'type' => 'repeater', 'label' => 'Логотипы', 'fields' => [['name' => 'image', 'type' => 'image', 'label' => 'Логотип'], ['name' => 'alt', 'type' => 'text', 'label' => 'Название'], ['name' => 'link', 'type' => 'link', 'label' => 'Ссылка']]]
+            ['name' => 'items', 'type' => 'repeater', 'label' => 'Логотипы', 'fields' => [['name' => 'image', 'required' => true, 'type' => 'image', 'label' => 'Логотип'], ['name' => 'alt', 'type' => 'text', 'label' => 'Название'], ['name' => 'link', 'type' => 'link', 'label' => 'Ссылка']]]
         ];
     }
 

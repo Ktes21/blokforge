@@ -13,19 +13,19 @@ class TimelineBlock extends BlockDefinition
 
     public function title(): string
     {
-        return 'Таймлайн';
+        return 'История / этапы';
     }
 
     public function description(): string
     {
-        return 'События по датам: история, этапы.';
+        return 'Заголовок секции; точки: заголовок/дата и описание, добавляются по одной.';
     }
 
     public function fields(): array
     {
         return [
             ['name' => 'title', 'type' => 'text', 'label' => 'Заголовок', 'rules' => ['nullable', 'string', 'max:255']],
-            ['name' => 'items', 'type' => 'repeater', 'label' => 'События', 'fields' => [['name' => 'date', 'type' => 'text', 'label' => 'Дата/год'], ['name' => 'title', 'type' => 'text', 'label' => 'Заголовок'], ['name' => 'text', 'type' => 'textarea', 'label' => 'Описание']]]
+            ['name' => 'items', 'type' => 'repeater', 'label' => 'Точки', 'fields' => [['name' => 'date', 'required' => true, 'type' => 'text', 'label' => 'Заголовок / дата'], ['name' => 'text', 'type' => 'textarea', 'label' => 'Описание']]]
         ];
     }
 }

@@ -18,14 +18,15 @@ class ColorSliderBlock extends BlockDefinition
 
     public function description(): string
     {
-        return 'Свотчи цветов переключают фото. Проектно-специфичен (авто), оставлен в базе до отдельного решения.';
+        return 'Переключатель «цветные плитки»: выключено — только фото; включено — фото + название + цвет у каждого слайда.';
     }
 
     public function fields(): array
     {
         return [
             ['name' => 'title', 'type' => 'text', 'label' => 'Заголовок', 'rules' => ['nullable', 'string', 'max:255']],
-            ['name' => 'items', 'type' => 'repeater', 'label' => 'Цвета', 'fields' => [['name' => 'name', 'type' => 'text', 'label' => 'Название цвета'], ['name' => 'color', 'type' => 'color', 'label' => 'Цвет свотча'], ['name' => 'image', 'type' => 'image', 'label' => 'Фото']]]
+            ['name' => 'show_colors', 'type' => 'toggle', 'label' => 'Показывать цветные плитки', 'default' => true],
+            ['name' => 'items', 'type' => 'repeater', 'label' => 'Слайды', 'fields' => [['name' => 'image', 'required' => true, 'type' => 'image', 'label' => 'Фото'], ['name' => 'name', 'type' => 'text', 'label' => 'Название'], ['name' => 'color', 'type' => 'color', 'label' => 'Цвет плитки']]]
         ];
     }
 

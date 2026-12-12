@@ -22,7 +22,7 @@ class TextBlock extends BlockDefinition
     public function fields(): array
     {
         return [
-            ['name' => 'body', 'type' => 'wysiwyg', 'label' => 'Текст', 'rules' => ['nullable', 'string']],
+            ['name' => 'body', 'required' => true, 'type' => 'wysiwyg', 'label' => 'Текст', 'rules' => ['nullable', 'string']],
         ];
     }
 }

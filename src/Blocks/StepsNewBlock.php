@@ -18,20 +18,16 @@ class StepsNewBlock extends BlockDefinition
 
     public function description(): string
     {
-        return 'Шаги по порядку с необязательным логотипом.';
+        return 'Заголовок секции; шаги (заголовок + описание); финальный шаг — заголовок и цвет.';
     }
 
     public function fields(): array
     {
         return [
-            ['name' => 'title', 'type' => 'text', 'label' => 'Заголовок', 'rules' => ['nullable', 'string', 'max:255']],
-            ['name' => 'logo', 'type' => 'image', 'label' => 'Логотип'],
-            ['name' => 'items', 'type' => 'repeater', 'label' => 'Шаги', 'fields' => [['name' => 'text', 'type' => 'textarea', 'label' => 'Текст шага']]]
+            ['name' => 'title', 'required' => true, 'type' => 'text', 'label' => 'Заголовок', 'rules' => ['nullable', 'string', 'max:255']],
+            ['name' => 'items', 'type' => 'repeater', 'label' => 'Шаги', 'fields' => [['name' => 'title', 'required' => true, 'type' => 'text', 'label' => 'Заголовок шага'], ['name' => 'text', 'type' => 'textarea', 'label' => 'Описание']]],
+            ['name' => 'final_title', 'type' => 'text', 'label' => 'Финальный шаг: заголовок', 'rules' => ['nullable', 'string', 'max:255']],
+            ['name' => 'final_color', 'type' => 'color', 'label' => 'Финальный шаг: цвет']
         ];
-    }
-
-    public function photoSlots(): array
-    {
-        return ['logo' => ['width' => 100, 'height' => 34, 'fit' => 'contain', 'hint' => 'Минимум 200×68']];
     }
 }

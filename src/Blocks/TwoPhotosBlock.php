@@ -24,7 +24,7 @@ class TwoPhotosBlock extends BlockDefinition
     public function fields(): array
     {
         return [
-            ['name' => 'items', 'type' => 'repeater', 'label' => 'Фото', 'fields' => [['name' => 'image', 'type' => 'image', 'label' => 'Фото'], ['name' => 'caption', 'type' => 'text', 'label' => 'Подпись']]]
+            ['name' => 'items', 'type' => 'repeater', 'label' => 'Фото', 'fields' => [['name' => 'image', 'required' => true, 'type' => 'image', 'label' => 'Фото'], ['name' => 'caption', 'type' => 'text', 'label' => 'Подпись']]]
         ];
     }
 

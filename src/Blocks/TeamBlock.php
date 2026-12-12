@@ -13,19 +13,19 @@ class TeamBlock extends BlockDefinition
 
     public function title(): string
     {
-        return 'Команда';
+        return 'Наша команда';
     }
 
     public function description(): string
     {
-        return 'Карточки сотрудников: фото, имя, роль.';
+        return 'Заголовок секции; у каждого сотрудника — фото, ФИО, должность и контакты (указываются по усмотрению).';
     }
 
     public function fields(): array
     {
         return [
             ['name' => 'title', 'type' => 'text', 'label' => 'Заголовок', 'rules' => ['nullable', 'string', 'max:255']],
-            ['name' => 'items', 'type' => 'repeater', 'label' => 'Сотрудники', 'fields' => [['name' => 'photo', 'type' => 'image', 'label' => 'Фото'], ['name' => 'name', 'type' => 'text', 'label' => 'Имя'], ['name' => 'role', 'type' => 'text', 'label' => 'Роль'], ['name' => 'text', 'type' => 'textarea', 'label' => 'О сотруднике']]]
+            ['name' => 'items', 'type' => 'repeater', 'label' => 'Сотрудники', 'fields' => [['name' => 'photo', 'type' => 'image', 'label' => 'Фото'], ['name' => 'name', 'required' => true, 'type' => 'text', 'label' => 'ФИО'], ['name' => 'role', 'required' => true, 'type' => 'text', 'label' => 'Должность'], ['name' => 'contacts', 'type' => 'text', 'label' => 'Контакты']]]
         ];
     }
 

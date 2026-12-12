@@ -18,17 +18,17 @@ class BgTextBlock extends BlockDefinition
 
     public function description(): string
     {
-        return 'Заголовок и текст поверх фонового фото на всю ширину.';
+        return 'Фоновое фото, затемнение с прозрачностью, заголовок, подзаголовок, текст.';
     }
 
     public function fields(): array
     {
         return [
-            ['name' => 'title', 'type' => 'text', 'label' => 'Заголовок', 'rules' => ['nullable', 'string', 'max:255']],
+            ['name' => 'image', 'required' => true, 'type' => 'image', 'label' => 'Фоновое фото'],
+            ['name' => 'overlay', 'type' => 'select', 'label' => 'Прозрачность тёмного наложения', 'options' => ['0' => 'Нет', '30' => '30%', '50' => '50%', '70' => '70%'], 'default' => '50'],
+            ['name' => 'title', 'required' => true, 'type' => 'text', 'label' => 'Заголовок', 'rules' => ['nullable', 'string', 'max:255']],
             ['name' => 'subtitle', 'type' => 'text', 'label' => 'Подзаголовок', 'rules' => ['nullable', 'string', 'max:255']],
-            ['name' => 'text', 'type' => 'textarea', 'label' => 'Текст', 'rules' => ['nullable', 'string']],
-            ['name' => 'image', 'type' => 'image', 'label' => 'Фоновое фото'],
-            ButtonAction::field()
+            ['name' => 'text', 'type' => 'textarea', 'label' => 'Текст', 'rules' => ['nullable', 'string']]
         ];
     }
 

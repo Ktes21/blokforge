@@ -18,14 +18,14 @@ class LinksAccordionBlock extends BlockDefinition
 
     public function description(): string
     {
-        return 'Группы ссылок аккордеоном.';
+        return 'Заголовок секции; разделы, в каждом — ссылки (название + адрес); разделы добавляются.';
     }
 
     public function fields(): array
     {
         return [
             ['name' => 'title', 'type' => 'text', 'label' => 'Заголовок', 'rules' => ['nullable', 'string', 'max:255']],
-            ['name' => 'groups', 'type' => 'repeater', 'label' => 'Группы', 'fields' => [['name' => 'title', 'type' => 'text', 'label' => 'Заголовок группы'], ['name' => 'links', 'type' => 'repeater', 'label' => 'Ссылки', 'fields' => [['name' => 'text', 'type' => 'text', 'label' => 'Текст'], ['name' => 'href', 'type' => 'link', 'label' => 'Ссылка'], ['name' => 'download', 'type' => 'toggle', 'label' => 'Скачивать', 'default' => false]]]]]
+            ['name' => 'groups', 'type' => 'repeater', 'label' => 'Разделы', 'fields' => [['name' => 'title', 'required' => true, 'type' => 'text', 'label' => 'Название раздела'], ['name' => 'links', 'type' => 'repeater', 'label' => 'Ссылки', 'fields' => [['name' => 'text', 'required' => true, 'type' => 'text', 'label' => 'Название'], ['name' => 'href', 'required' => true, 'type' => 'link', 'label' => 'Ссылка']]]]]
         ];
     }
 }

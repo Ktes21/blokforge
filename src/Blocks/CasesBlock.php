@@ -13,19 +13,19 @@ class CasesBlock extends BlockDefinition
 
     public function title(): string
     {
-        return 'Кейсы';
+        return 'Кейсы / работы';
     }
 
     public function description(): string
     {
-        return 'Карточки кейсов/работ со ссылкой.';
+        return 'Заголовок секции; у каждого кейса — фото, название, ссылка.';
     }
 
     public function fields(): array
     {
         return [
             ['name' => 'title', 'type' => 'text', 'label' => 'Заголовок', 'rules' => ['nullable', 'string', 'max:255']],
-            ['name' => 'items', 'type' => 'repeater', 'label' => 'Кейсы', 'fields' => [['name' => 'image', 'type' => 'image', 'label' => 'Фото'], ['name' => 'title', 'type' => 'text', 'label' => 'Заголовок'], ['name' => 'text', 'type' => 'textarea', 'label' => 'Описание'], ['name' => 'link', 'type' => 'link', 'label' => 'Ссылка на кейс']]]
+            ['name' => 'items', 'type' => 'repeater', 'label' => 'Кейсы', 'fields' => [['name' => 'image', 'required' => true, 'type' => 'image', 'label' => 'Фото'], ['name' => 'title', 'required' => true, 'type' => 'text', 'label' => 'Название'], ['name' => 'link', 'type' => 'link', 'label' => 'Ссылка']]]
         ];
     }
 

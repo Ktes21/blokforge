@@ -18,16 +18,21 @@ class InfoAccentBlock extends BlockDefinition
 
     public function description(): string
     {
-        return 'Текст с акцентной иллюстрацией.';
+        return 'Фон — цветом или градиентом (выбор в редакторе); фото, заголовок, акцентный текст со ссылкой, описание.';
     }
 
     public function fields(): array
     {
         return [
-            ['name' => 'title', 'type' => 'text', 'label' => 'Заголовок', 'rules' => ['nullable', 'string', 'max:255']],
-            ['name' => 'text', 'type' => 'textarea', 'label' => 'Текст', 'rules' => ['nullable', 'string']],
-            ['name' => 'image', 'type' => 'image', 'label' => 'Иллюстрация'],
-            ButtonAction::field()
+            ['name' => 'bg_mode', 'type' => 'select', 'label' => 'Фон', 'options' => ['gradient' => 'Градиент', 'color' => 'Цвет'], 'default' => 'gradient'],
+            ['name' => 'bg_color', 'type' => 'color', 'label' => 'Цвет / начало градиента', 'default' => '#295eff'],
+            ['name' => 'bg_color2', 'type' => 'color', 'label' => 'Конец градиента', 'default' => '#7aa2ff'],
+            ['name' => 'image', 'required' => true, 'type' => 'image', 'label' => 'Фото'],
+            ['name' => 'image_alt', 'type' => 'text', 'label' => 'Alt фото (необязательно — подставится из заголовка)', 'rules' => ['nullable', 'string', 'max:255']],
+            ['name' => 'title', 'required' => true, 'type' => 'text', 'label' => 'Заголовок', 'rules' => ['nullable', 'string', 'max:255']],
+            ['name' => 'accent_text', 'type' => 'text', 'label' => 'Акцентный текст', 'rules' => ['nullable', 'string', 'max:255']],
+            ['name' => 'accent_link', 'type' => 'link', 'label' => 'Ссылка акцентного текста'],
+            ['name' => 'text', 'type' => 'textarea', 'label' => 'Описание', 'rules' => ['nullable', 'string']]
         ];
     }
 

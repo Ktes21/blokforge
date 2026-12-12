@@ -18,14 +18,17 @@ class TilesBlock extends BlockDefinition
 
     public function description(): string
     {
-        return 'Карточки-плитки: заголовок, текст, необязательное фото.';
+        return 'Фон секции с прозрачностью, заголовок и описание секции, плитки; нумерация — автоматическая, включается переключателем.';
     }
 
     public function fields(): array
     {
         return [
-            ['name' => 'title', 'type' => 'text', 'label' => 'Заголовок', 'rules' => ['nullable', 'string', 'max:255']],
-            ['name' => 'items', 'type' => 'repeater', 'label' => 'Плитки', 'fields' => [['name' => 'image', 'type' => 'image', 'label' => 'Фото'], ['name' => 'title', 'type' => 'text', 'label' => 'Заголовок'], ['name' => 'text', 'type' => 'textarea', 'label' => 'Текст']]]
+            ['name' => 'bg_color', 'type' => 'color_alpha', 'label' => 'Цвет фона секции'],
+            ['name' => 'title', 'required' => true, 'type' => 'text', 'label' => 'Заголовок', 'rules' => ['nullable', 'string', 'max:255']],
+            ['name' => 'description', 'type' => 'textarea', 'label' => 'Описание секции', 'rules' => ['nullable', 'string']],
+            ['name' => 'show_numbers', 'type' => 'toggle', 'label' => 'Показывать нумерацию плиток', 'default' => false],
+            ['name' => 'items', 'type' => 'repeater', 'label' => 'Плитки', 'fields' => [['name' => 'image', 'type' => 'image', 'label' => 'Фото'], ['name' => 'title', 'required' => true, 'type' => 'text', 'label' => 'Заголовок'], ['name' => 'text', 'type' => 'textarea', 'label' => 'Текст']]]
         ];
     }
 

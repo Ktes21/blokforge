@@ -25,7 +25,7 @@ class FaqNewBlock extends BlockDefinition
     {
         return [
             ['name' => 'title', 'type' => 'text', 'label' => 'Заголовок', 'rules' => ['nullable', 'string', 'max:255']],
-            ['name' => 'items', 'type' => 'repeater', 'label' => 'Вопросы', 'fields' => [['name' => 'question', 'type' => 'text', 'label' => 'Вопрос'], ['name' => 'answer', 'type' => 'textarea', 'label' => 'Ответ']]]
+            ['name' => 'items', 'type' => 'repeater', 'label' => 'Вопросы', 'fields' => [['name' => 'question', 'required' => true, 'type' => 'text', 'label' => 'Вопрос'], ['name' => 'answer', 'required' => true, 'type' => 'textarea', 'label' => 'Ответ']]]
         ];
     }
 }

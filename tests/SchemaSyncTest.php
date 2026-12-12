@@ -64,6 +64,56 @@ class SchemaSyncTest extends TestCase
         $this->assertSame('none', $data['button']['action']['type']);
     }
 
+    public function test_button_color_kept_only_when_schema_allows(): void
+    {
+        $with = [['name' => 'button', 'type' => 'action', 'with_color' => true]];
+        $data = $this->sync->fromForm($with, ['button' => ['text' => 'Go', 'color' => '#FF0000', 'action' => ['type' => 'link', 'value' => '/x']]]);
+        $this->assertSame('#ff0000', $data['button']['color']);
+
+        $without = [['name' => 'button', 'type' => 'action']];
+        $data = $this->sync->fromForm($without, ['button' => ['text' => 'Go', 'color' => '#FF0000', 'action' => ['type' => 'link', 'value' => '/x']]]);
+        $this->assertArrayNotHasKey('color', $data['button']);
+    }
+
+    public function test_action_only_button_gets_fixed_text(): void
+    {
+        $schema = [['name' => 'button', 'type' => 'action', 'action_only' => true, 'fixed_text' => 'Выбрать']];
+        $data = $this->sync->fromForm($schema, ['button' => ['text' => 'Hacked', 'action' => ['type' => 'form', 'value' => 'lead']]]);
+        $this->assertSame('Выбрать', $data['button']['text']);
+    }
+
+    public function test_repeater_max_is_enforced(): void
+    {
+        $schema = [['name' => 'buttons', 'type' => 'repeater', 'max' => 3, 'fields' => [['name' => 't', 'type' => 'text']]]];
+        $data = $this->sync->fromForm($schema, ['buttons' => [['t' => '1'], ['t' => '2'], ['t' => '3'], ['t' => '4']]]);
+        $this->assertCount(3, $data['buttons']);
+    }
+
+    public function test_alt_is_autofilled_from_title_but_handwritten_wins(): void
+    {
+        $schema = [
+            ['name' => 'title', 'type' => 'text'],
+            ['name' => 'image', 'type' => 'image'],
+            ['name' => 'image_alt', 'type' => 'text'],
+        ];
+        $data = $this->sync->fromForm($schema, ['title' => 'Заголовок', 'image' => '/a.jpg', 'image_alt' => '']);
+        $this->assertSame('Заголовок', $data['image_alt']);
+
+        $data = $this->sync->fromForm($schema, ['title' => 'Заголовок', 'image' => '/a.jpg', 'image_alt' => 'Ручной']);
+        $this->assertSame('Ручной', $data['image_alt']);
+    }
+
+    public function test_required_fields_produce_required_rules(): void
+    {
+        $schema = [
+            ['name' => 'image', 'type' => 'image', 'required' => true],
+            ['name' => 'text', 'type' => 'textarea', 'rules' => ['nullable', 'string']],
+        ];
+        $rules = $this->sync->validationRules($schema, 'data');
+        $this->assertSame(['required'], $rules['data.image']);
+        $this->assertSame(['nullable', 'string'], $rules['data.text']);
+    }
+
     public function test_valid_action_is_kept(): void
     {
         $schema = [['name' => 'button', 'type' => 'action']];

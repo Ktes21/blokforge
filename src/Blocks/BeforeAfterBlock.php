@@ -18,17 +18,19 @@ class BeforeAfterBlock extends BlockDefinition
 
     public function description(): string
     {
-        return 'Два фото с подписями «До» и «После».';
+        return 'Заголовок секции; фото «До» с описанием и фото «После» с описанием.';
     }
 
     public function fields(): array
     {
         return [
             ['name' => 'title', 'type' => 'text', 'label' => 'Заголовок', 'rules' => ['nullable', 'string', 'max:255']],
-            ['name' => 'before', 'type' => 'image', 'label' => 'Фото «До»'],
-            ['name' => 'after', 'type' => 'image', 'label' => 'Фото «После»'],
-            ['name' => 'before_label', 'type' => 'text', 'label' => 'Подпись «До»', 'default' => 'До'],
-            ['name' => 'after_label', 'type' => 'text', 'label' => 'Подпись «После»', 'default' => 'После']
+            ['name' => 'before', 'required' => true, 'type' => 'image', 'label' => 'Фото «До»'],
+            ['name' => 'before_alt', 'type' => 'text', 'label' => 'Alt фото (необязательно — подставится из заголовка)', 'rules' => ['nullable', 'string', 'max:255']],
+            ['name' => 'before_text', 'type' => 'textarea', 'label' => 'Описание «До»', 'rules' => ['nullable', 'string']],
+            ['name' => 'after', 'required' => true, 'type' => 'image', 'label' => 'Фото «После»'],
+            ['name' => 'after_alt', 'type' => 'text', 'label' => 'Alt фото (необязательно — подставится из заголовка)', 'rules' => ['nullable', 'string', 'max:255']],
+            ['name' => 'after_text', 'type' => 'textarea', 'label' => 'Описание «После»', 'rules' => ['nullable', 'string']]
         ];
     }
 

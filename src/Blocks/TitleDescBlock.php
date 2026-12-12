@@ -18,15 +18,14 @@ class TitleDescBlock extends BlockDefinition
 
     public function description(): string
     {
-        return 'Заголовок и описание по центру (или слева).';
+        return 'Только заголовок и описание.';
     }
 
     public function fields(): array
     {
         return [
-            ['name' => 'title', 'type' => 'text', 'label' => 'Заголовок', 'rules' => ['nullable', 'string', 'max:255']],
-            ['name' => 'text', 'type' => 'textarea', 'label' => 'Текст', 'rules' => ['nullable', 'string']],
-            ['name' => 'align', 'type' => 'select', 'label' => 'Выравнивание', 'options' => ['center' => 'По центру', 'left' => 'Слева'], 'default' => 'center']
+            ['name' => 'title', 'required' => true, 'type' => 'text', 'label' => 'Заголовок', 'rules' => ['nullable', 'string', 'max:255']],
+            ['name' => 'text', 'type' => 'textarea', 'label' => 'Текст', 'rules' => ['nullable', 'string']]
         ];
     }
 }

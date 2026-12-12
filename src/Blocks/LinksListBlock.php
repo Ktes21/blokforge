@@ -18,14 +18,14 @@ class LinksListBlock extends BlockDefinition
 
     public function description(): string
     {
-        return 'Список ссылок/документов.';
+        return 'Заголовок секции и ссылки (текст + адрес), добавляются по одной.';
     }
 
     public function fields(): array
     {
         return [
             ['name' => 'title', 'type' => 'text', 'label' => 'Заголовок', 'rules' => ['nullable', 'string', 'max:255']],
-            ['name' => 'items', 'type' => 'repeater', 'label' => 'Ссылки', 'fields' => [['name' => 'text', 'type' => 'text', 'label' => 'Текст'], ['name' => 'href', 'type' => 'link', 'label' => 'Ссылка'], ['name' => 'download', 'type' => 'toggle', 'label' => 'Скачивать', 'default' => false]]]
+            ['name' => 'items', 'type' => 'repeater', 'label' => 'Ссылки', 'fields' => [['name' => 'text', 'required' => true, 'type' => 'text', 'label' => 'Текст ссылки'], ['name' => 'href', 'required' => true, 'type' => 'link', 'label' => 'Ссылка']]]
         ];
     }
 }

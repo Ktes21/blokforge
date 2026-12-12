@@ -13,19 +13,19 @@ class FilesBlock extends BlockDefinition
 
     public function title(): string
     {
-        return 'Файлы';
+        return 'Документы и прайсы';
     }
 
     public function description(): string
     {
-        return 'Список файлов для скачивания.';
+        return 'Заголовок секции; у каждого файла — название и загруженный документ; формат (PDF, DOC…) определяется автоматически по файлу.';
     }
 
     public function fields(): array
     {
         return [
             ['name' => 'title', 'type' => 'text', 'label' => 'Заголовок', 'rules' => ['nullable', 'string', 'max:255']],
-            ['name' => 'items', 'type' => 'repeater', 'label' => 'Файлы', 'fields' => [['name' => 'title', 'type' => 'text', 'label' => 'Название'], ['name' => 'url', 'type' => 'link', 'label' => 'Ссылка на файл'], ['name' => 'meta', 'type' => 'text', 'label' => 'Формат и размер']]]
+            ['name' => 'items', 'type' => 'repeater', 'label' => 'Файлы', 'fields' => [['name' => 'title', 'required' => true, 'type' => 'text', 'label' => 'Название'], ['name' => 'file', 'required' => true, 'type' => 'file', 'label' => 'Документ']]]
         ];
     }
 }

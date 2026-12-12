@@ -18,14 +18,16 @@ class TabsBlock extends BlockDefinition
 
     public function description(): string
     {
-        return 'Вкладки: у каждой свой заголовок, текст, фото и кнопка.';
+        return 'Активный и неактивный цвета; у каждой вкладки — заголовок, описание, фото.';
     }
 
     public function fields(): array
     {
         return [
+            ['name' => 'color_active', 'type' => 'color', 'label' => 'Цвет активной вкладки'],
+            ['name' => 'color_inactive', 'type' => 'color', 'label' => 'Цвет неактивной вкладки'],
             ['name' => 'title', 'type' => 'text', 'label' => 'Заголовок', 'rules' => ['nullable', 'string', 'max:255']],
-            ['name' => 'items', 'type' => 'repeater', 'label' => 'Вкладки', 'fields' => [['name' => 'label', 'type' => 'text', 'label' => 'Подпись вкладки'], ['name' => 'title', 'type' => 'text', 'label' => 'Заголовок'], ['name' => 'text', 'type' => 'textarea', 'label' => 'Текст'], ['name' => 'image', 'type' => 'image', 'label' => 'Фото'], ButtonAction::field()]]
+            ['name' => 'items', 'type' => 'repeater', 'label' => 'Вкладки', 'fields' => [['name' => 'label', 'required' => true, 'type' => 'text', 'label' => 'Подпись вкладки'], ['name' => 'title', 'required' => true, 'type' => 'text', 'label' => 'Заголовок'], ['name' => 'text', 'type' => 'textarea', 'label' => 'Описание'], ['name' => 'image', 'type' => 'image', 'label' => 'Фото']]]
         ];
     }
 

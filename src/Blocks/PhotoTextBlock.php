@@ -18,16 +18,16 @@ class PhotoTextBlock extends BlockDefinition
 
     public function description(): string
     {
-        return 'Большое фото и текст рядом; сторона фото — переключателем.';
+        return 'Фото, заголовок, описание, кнопка (без своего цвета).';
     }
 
     public function fields(): array
     {
         return [
-            ['name' => 'title', 'type' => 'text', 'label' => 'Заголовок', 'rules' => ['nullable', 'string', 'max:255']],
-            ['name' => 'text', 'type' => 'textarea', 'label' => 'Текст', 'rules' => ['nullable', 'string']],
-            ['name' => 'image', 'type' => 'image', 'label' => 'Фото'],
-            ['name' => 'reverse', 'type' => 'toggle', 'label' => 'Фото справа', 'default' => false],
+            ['name' => 'image', 'required' => true, 'type' => 'image', 'label' => 'Фото'],
+            ['name' => 'image_alt', 'type' => 'text', 'label' => 'Alt фото (необязательно — подставится из заголовка)', 'rules' => ['nullable', 'string', 'max:255']],
+            ['name' => 'title', 'required' => true, 'type' => 'text', 'label' => 'Заголовок', 'rules' => ['nullable', 'string', 'max:255']],
+            ['name' => 'text', 'type' => 'textarea', 'label' => 'Описание', 'rules' => ['nullable', 'string']],
             ButtonAction::field()
         ];
     }

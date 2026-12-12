@@ -18,21 +18,14 @@ class VideoBlock extends BlockDefinition
 
     public function description(): string
     {
-        return 'Видео (YouTube/Vimeo) с постером.';
+        return 'Заголовок секции и ссылка на видео (плеер).';
     }
 
     public function fields(): array
     {
         return [
             ['name' => 'title', 'type' => 'text', 'label' => 'Заголовок', 'rules' => ['nullable', 'string', 'max:255']],
-            ['name' => 'text', 'type' => 'textarea', 'label' => 'Текст', 'rules' => ['nullable', 'string']],
-            ['name' => 'video_url', 'type' => 'link', 'label' => 'Ссылка на видео', 'rules' => ['nullable', 'string', 'max:500']],
-            ['name' => 'poster', 'type' => 'image', 'label' => 'Постер']
+            ['name' => 'video_url', 'required' => true, 'type' => 'link', 'label' => 'Ссылка на видео', 'rules' => ['nullable', 'string', 'max:500']]
         ];
-    }
-
-    public function photoSlots(): array
-    {
-        return ['poster' => ['width' => 1280, 'height' => 720, 'fit' => 'cover', 'hint' => 'Минимум 2560×1440']];
     }
 }

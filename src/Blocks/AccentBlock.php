@@ -13,19 +13,20 @@ class AccentBlock extends BlockDefinition
 
     public function title(): string
     {
-        return 'Акцент / цитата';
+        return 'Акцентный блок';
     }
 
     public function description(): string
     {
-        return 'Крупный акцентный текст (цитата) с автором.';
+        return 'Цвет, заголовок, описание.';
     }
 
     public function fields(): array
     {
         return [
-            ['name' => 'text', 'type' => 'textarea', 'label' => 'Текст цитаты', 'rules' => ['nullable', 'string']],
-            ['name' => 'author', 'type' => 'text', 'label' => 'Автор', 'rules' => ['nullable', 'string', 'max:255']]
+            ['name' => 'color', 'type' => 'color_alpha', 'label' => 'Цвет'],
+            ['name' => 'title', 'required' => true, 'type' => 'text', 'label' => 'Заголовок', 'rules' => ['nullable', 'string', 'max:255']],
+            ['name' => 'text', 'type' => 'textarea', 'label' => 'Описание', 'rules' => ['nullable', 'string']]
         ];
     }
 }

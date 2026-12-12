@@ -29,7 +29,27 @@ class SchemaSync
             $name = $field['name'];
             $data[$name] = $this->convertIn($field, $input[$name] ?? null);
         }
+        $this->autofillAlt($schema, $data);
         return $data;
+    }
+
+    /**
+     * Alt convention (owner's spec, 2026-12-12): every photo has an alt.
+     * When the editor leaves `<image>_alt` empty, it is filled from the
+     * sibling title/name automatically; a hand-written alt always wins.
+     */
+    private function autofillAlt(array $schema, array &$data): void
+    {
+        $names = array_column($schema, 'name');
+        foreach ($schema as $field) {
+            if (($field['type'] ?? null) !== 'image') {
+                continue;
+            }
+            $altKey = $field['name'].'_alt';
+            if (in_array($altKey, $names, true) && ($data[$altKey] ?? '') === '') {
+                $data[$altKey] = (string) ($data['title'] ?? $data['name'] ?? '');
+            }
+        }
     }
 
     public function toForm(array $schema, array $data): array
@@ -47,8 +67,15 @@ class SchemaSync
     {
         $rules = [];
         foreach ($schema as $field) {
-            if (! empty($field['rules'])) {
-                $rules["{$prefix}.{$field['name']}"] = $field['rules'];
+            $fieldRules = $field['rules'] ?? [];
+            if (! empty($field['required'])) {
+                // Required vs optional is part of the schema (owner's spec):
+                // a required field must be filled; everything else may be
+                // left empty and the front renders without it.
+                $fieldRules = array_merge(['required'], array_diff($fieldRules, ['nullable']));
+            }
+            if ($fieldRules) {
+                $rules["{$prefix}.{$field['name']}"] = array_values($fieldRules);
             }
             if (($field['type'] ?? null) === 'repeater') {
                 foreach ($this->validationRules($field['fields'] ?? [], "{$prefix}.{$field['name']}.*") as $k => $v) {
@@ -67,9 +94,9 @@ class SchemaSync
             'toggle' => filter_var($value, FILTER_VALIDATE_BOOLEAN),
             'select' => $this->selectValue($field, $value),
             'color', 'color_alpha' => $this->colorValue($field, $value),
-            'action' => $this->actionValue($value),
+            'action' => $this->actionValue($field, $value),
             'repeater' => $this->repeaterValue($field, $value),
-            'text', 'textarea', 'wysiwyg', 'image', 'link', 'form_ref' => is_scalar($value) ? (string) $value : ($field['default'] ?? ''),
+            'text', 'textarea', 'wysiwyg', 'image', 'file', 'link', 'form_ref' => is_scalar($value) ? (string) $value : ($field['default'] ?? ''),
             default => $value ?? ($field['default'] ?? null),
         };
     }
@@ -102,7 +129,7 @@ class SchemaSync
         return $field['default'] ?? null;
     }
 
-    private function actionValue(mixed $value): array
+    private function actionValue(array $field, mixed $value): array
     {
         $value = (array) ($value ?? []);
         $action = [
@@ -112,7 +139,16 @@ class SchemaSync
         if (! ButtonAction::isValid($action)) {
             $action = ['type' => ButtonAction::NONE, 'value' => ''];
         }
-        return ['text' => (string) ($value['text'] ?? ''), 'action' => $action];
+        $result = [
+            'text' => ! empty($field['action_only'])
+                ? (string) ($field['fixed_text'] ?? '')
+                : (string) ($value['text'] ?? ''),
+            'action' => $action,
+        ];
+        if (! empty($field['with_color'])) {
+            $result['color'] = $this->colorValue([], $value['color'] ?? null);
+        }
+        return $result;
     }
 
     private function repeaterValue(array $field, mixed $value): array
@@ -120,6 +156,9 @@ class SchemaSync
         $rows = [];
         foreach ((array) ($value ?? []) as $row) {
             $rows[] = $this->fromForm($field['fields'] ?? [], (array) $row);
+        }
+        if (! empty($field['max'])) {
+            $rows = array_slice($rows, 0, (int) $field['max']);
         }
         return $rows;
     }

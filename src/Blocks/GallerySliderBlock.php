@@ -13,18 +13,18 @@ class GallerySliderBlock extends BlockDefinition
 
     public function title(): string
     {
-        return 'Галерея-слайдер';
+        return 'Галерея';
     }
 
     public function description(): string
     {
-        return 'Слайдер фотографий с подписями (универсальная замена ext_int_slider).';
+        return 'Фото и необязательная ссылка у каждого фото. Не дублирует слайдер цветов: здесь нет цветов, только фото + ссылка.';
     }
 
     public function fields(): array
     {
         return [
-            ['name' => 'items', 'type' => 'repeater', 'label' => 'Слайды', 'fields' => [['name' => 'image', 'type' => 'image', 'label' => 'Фото'], ['name' => 'caption', 'type' => 'text', 'label' => 'Подпись']]]
+            ['name' => 'items', 'type' => 'repeater', 'label' => 'Фото', 'fields' => [['name' => 'image', 'required' => true, 'type' => 'image', 'label' => 'Фото'], ['name' => 'link', 'type' => 'link', 'label' => 'Ссылка']]]
         ];
     }
 

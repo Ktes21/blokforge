@@ -18,23 +18,23 @@ class IntroBlock extends BlockDefinition
 
     public function description(): string
     {
-        return 'Заголовок, текст, фото справа и кнопка.';
+        return 'Фон, картинка, заголовок, описание и кнопка со своим цветом.';
     }
 
     public function fields(): array
     {
         return [
-            ['name' => 'title', 'type' => 'text', 'label' => 'Заголовок', 'rules' => ['nullable', 'string', 'max:255']],
-            ['name' => 'text', 'type' => 'textarea', 'label' => 'Текст', 'rules' => ['nullable', 'string']],
-            ['name' => 'image', 'type' => 'image', 'label' => 'Фото', 'rules' => ['nullable', 'string']],
-            ButtonAction::field(),
+            ['name' => 'bg_color', 'type' => 'color_alpha', 'label' => 'Цвет фона'],
+            ['name' => 'image', 'required' => true, 'type' => 'image', 'label' => 'Картинка'],
+            ['name' => 'image_alt', 'type' => 'text', 'label' => 'Alt фото (необязательно — подставится из заголовка)', 'rules' => ['nullable', 'string', 'max:255']],
+            ['name' => 'title', 'required' => true, 'type' => 'text', 'label' => 'Заголовок', 'rules' => ['nullable', 'string', 'max:255']],
+            ['name' => 'text', 'type' => 'textarea', 'label' => 'Описание', 'rules' => ['nullable', 'string']],
+            ButtonAction::field(withColor: true)
         ];
     }
 
     public function photoSlots(): array
     {
-        return [
-            'image' => ['width' => 700, 'height' => 300, 'fit' => 'cover', 'hint' => 'Минимум 1400×600'],
-        ];
+        return ['image' => ['width' => 700, 'height' => 300, 'fit' => 'cover', 'hint' => 'Минимум 1400×600']];
     }
 }

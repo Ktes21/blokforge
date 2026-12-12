@@ -26,7 +26,7 @@ class TableBlock extends BlockDefinition
         return [
             ['name' => 'title', 'type' => 'text', 'label' => 'Заголовок', 'rules' => ['nullable', 'string', 'max:255']],
             ['name' => 'columns', 'type' => 'repeater', 'label' => 'Колонки', 'fields' => [['name' => 'title', 'type' => 'text', 'label' => 'Заголовок колонки']]],
-            ['name' => 'rows', 'type' => 'repeater', 'label' => 'Строки', 'fields' => [['name' => 'cells', 'type' => 'text', 'label' => 'Ячейки через « | »']]]
+            ['name' => 'rows', 'type' => 'repeater', 'label' => 'Строки', 'fields' => [['name' => 'cells', 'required' => true, 'type' => 'text', 'label' => 'Ячейки через « | »']]]
         ];
     }
 }

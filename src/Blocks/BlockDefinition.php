@@ -8,7 +8,10 @@ namespace BlokForge\Blocks\Blocks;
  *
  * Field schema item shape:
  *   ['name' => 'title', 'type' => 'text', 'label' => 'Заголовок',
- *    'default' => '', 'rules' => ['nullable', 'string', 'max:255']]
+ *    'default' => '', 'required' => true, 'rules' => ['string', 'max:255']]
+ * 'required' marks fields the editor must fill (photo, title); fields
+ * without it are optional and the front renders gracefully without them.
+ * Fields with a 'default' (e.g. a background) are never required.
  * Field types: text, textarea, wysiwyg, image (with a photo slot), color,
  * color_alpha, select, link, action (structured button), form_ref,
  * repeater (with nested 'fields'), toggle.
