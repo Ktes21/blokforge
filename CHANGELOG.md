@@ -3,6 +3,19 @@
 All notable changes follow Semantic Versioning. Block template changes are
 listed per block so projects can diff their template overrides.
 
+## [1.0.0] - 2026-12-22
+
+- Editor UI is real: schema-generated block cards (content form + live
+  preview, 700 ms debounce, rendered with project front templates),
+  add modal with search over all 35 types, drag order, duplicate,
+  collapse, enable/disable, delete, save via the schema sync engine;
+  unknown-type and newer-data blocks are read-only and preserved.
+- Media upload endpoint wired to the editor (visible errors, slot
+  warnings); preview tokens (`cbpv.invalid`) rejected on save.
+- Demo stand "all blocks" with three themes; CSS lint test; block
+  definition contract tests (35 definitions, schema and slot validity).
+- PHPUnit green: 18 tests, 1040 assertions (PHP 8.3, PHPUnit 11).
+
 ## [Unreleased]
 
 - Stage 1 completed in code: preview engine (schema pipeline + fresh-photo

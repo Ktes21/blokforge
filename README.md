@@ -3,15 +3,42 @@
 Typed content blocks with a **per-block live preview** editor, one identical admin
 across projects, and a base front-end theme recoloured with CSS variables.
 
-Status: **v0.1 scaffold** — package skeleton, contracts and the first block
-definitions. Blocks are being ported from the reference implementation
-(26 production types) one by one; see `docs/ROADMAP.md`.
+Status: **1.0.0** — full package: 35 block definitions, schema-driven
+editor UI with live preview, forms registry, preview engine, media
+uploads with slot checks, demo stand. See `docs/ROADMAP.md` and
+`CHANGELOG.md`.
 
 ## Install (private repository)
 
 ```json
 "repositories": [{ "type": "vcs", "url": "https://github.com/Ktes21/blokforge" }],
 "require": { "blokforge/blocks": "^0.1" }
+```
+
+## Editor
+
+The editor is served by the package at `{prefix}/{carrier}/{id}/blocks`
+(see `config/constructor.php` → `admin`): one card per block — content
+form on the left (generated from the block's field schema, with required
+fields marked), live preview on the right, refreshed 700 ms after the
+last change and rendered with the project's own front templates. Cards
+support drag order, duplicate, collapse, enable/disable and delete;
+the add modal lists all 35 types with search. Photos upload through the
+package media endpoint (visible validation errors, slot-size warnings);
+fresh photos appear in the preview before saving. Unknown-type blocks
+and blocks with data newer than the package are shown read-only and are
+never deleted or rewritten on save.
+
+## Demo stand
+
+Enable `constructor.demo.enabled` and open `/blokforge-demo`: every
+block rendered from sample data, with three switchable test themes
+(default / dark accent / narrow). Development only.
+
+## Tests
+
+```bash
+vendor/bin/phpunit
 ```
 
 ## Core ideas

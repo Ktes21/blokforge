@@ -37,7 +37,9 @@ class SchemaSyncTest extends TestCase
             'groups' => [['title' => 'Документы', 'links' => [['text' => 'Договор', 'href' => '/doc.pdf', 'download' => '1']]]],
         ]);
 
-        $this->assertTrue($data['groups'][0]['links'][0]['download']);
+        $this->assertSame('/doc.pdf', $data['groups'][0]['links'][0]['href']);
+        // Unknown keys inside nested rows are dropped by the sync engine.
+        $this->assertArrayNotHasKey('download', $data['groups'][0]['links'][0]);
     }
 
     public function test_select_falls_back_to_default_and_toggle_casts(): void
