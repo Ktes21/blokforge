@@ -3,6 +3,7 @@
 namespace BlokForge\Blocks\Editor;
 
 use BlokForge\Blocks\Events\BlocksSynced;
+use BlokForge\Blocks\Forms\FormsRegistry;
 use BlokForge\Blocks\Registry\BlockRegistry;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
@@ -26,18 +27,54 @@ class EditorController extends Controller
     public function __construct(
         private BlockRegistry $registry,
         private SchemaSync $sync,
+        private FormsRegistry $forms,
     ) {}
 
     public function edit(string $carrier, int $id)
     {
         $model = $this->carrier($carrier, $id);
+        $blocks = $model->blocks()->orderBy('order')->get();
+
+        $cards = [];
+        $unknown = [];
+        foreach ($blocks as $block) {
+            if (! $this->registry->has($block->type)) {
+                $unknown[] = ['id' => $block->id, 'type' => $block->type];
+                continue;
+            }
+            $definition = $this->registry->get($block->type);
+            $cards[] = [
+                'id' => $block->id,
+                'type' => $block->type,
+                'title' => $definition->title(),
+                'is_active' => (bool) $block->is_active,
+                'data' => $this->sync->toForm($definition->fields(), (array) ($block->data ?? [])),
+                'readonly' => (int) ($block->data['_v'] ?? 1) > $definition->dataVersion(),
+            ];
+        }
+
+        $types = [];
+        foreach ($this->registry->all() as $key => $definition) {
+            $types[$key] = [
+                'key' => $key,
+                'title' => $definition->title(),
+                'description' => $definition->description(),
+                'fields' => $definition->fields(),
+                'slots' => $definition->photoSlots(),
+                'defaults' => $this->sync->toForm($definition->fields(), []),
+            ];
+        }
 
         return view('blokforge::admin.editor', [
             'carrier' => $carrier,
+            'carrierLabel' => config("constructor.carrier_labels.{$carrier}", $carrier),
             'model' => $model,
-            'blocks' => $model->blocks()->orderBy('order')->get(),
-            'types' => $this->registry->all(),
-            'packageVersion' => '0.1.0',
+            'cards' => $cards,
+            'unknown' => $unknown,
+            'types' => $types,
+            'forms' => $this->forms->options(),
+            'previewWidth' => (int) config('constructor.preview.width', 1200),
+            'packageVersion' => '1.0.0',
         ]);
     }
 

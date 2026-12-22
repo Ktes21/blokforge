@@ -1,4 +1,76 @@
 /* BlokForge editor styles. Package file: overwritten on package update.
    All classes carry the cb-admin- prefix and depend on nothing from the
-   project's admin theme. Editor version is shown in the editor footer. */
-.cb-admin-editor { font-family: inherit; }
+   project's admin theme. Editor version is shown in the editor footer.
+   Card metrics follow the Figma mockup "03 — Админка: кнопка и формы":
+   card bg #fafafa, border #d9d9d9, radius 12, labels bold 13px, inputs
+   white 44px radius 8. */
+.cb-admin-page { margin: 0; background: #fff; color: #1e1e1e; font-family: Inter, system-ui, sans-serif; }
+.cb-admin-topbar { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 16px 24px; border-bottom: 1px solid #d9d9d9; position: sticky; top: 0; background: #fff; z-index: 10; }
+.cb-admin-topbar__left { display: flex; align-items: center; gap: 16px; }
+.cb-admin-topbar__title { font-size: 20px; margin: 0; }
+.cb-admin-topbar__version { font-size: 12px; color: #525252; background: #f4f4f4; border-radius: 8px; padding: 4px 8px; }
+.cb-admin-topbar__right { display: flex; align-items: center; gap: 12px; }
+.cb-admin-save-status { font-size: 13px; color: #525252; }
+.cb-admin-main { max-width: 1400px; margin: 0 auto; padding: 24px; }
+.cb-admin-btn { display: inline-block; padding: 12px 20px; font-size: 14px; font-weight: 700; color: #1e1e1e; background: #f4f4f4; border: 1px solid #d9d9d9; border-radius: 8px; cursor: pointer; text-decoration: none; }
+.cb-admin-btn--primary { background: #295eff; border-color: #295eff; color: #fff; }
+.cb-admin-btn--ghost { background: #fff; }
+.cb-admin-btn--danger { color: #f04840; }
+.cb-admin-btn--small { padding: 8px 12px; font-size: 13px; }
+.cb-admin-notice { background: #fff8e1; border: 1px solid #f3d104; border-radius: 12px; padding: 20px; margin-bottom: 20px; font-size: 14px; }
+.cb-admin-notice__item { display: inline-block; background: #fff; border-radius: 8px; padding: 4px 8px; margin: 4px; font-family: monospace; font-size: 12px; }
+.cb-admin-list { display: flex; flex-direction: column; gap: 20px; }
+.cb-admin-empty { color: #525252; text-align: center; padding: 40px; }
+.cb-admin-card { background: #fafafa; border: 1px solid #d9d9d9; border-radius: 12px; overflow: hidden; }
+.cb-admin-card--inactive { opacity: .6; }
+.cb-admin-card--collapsed .cb-admin-card__body { display: none; }
+.cb-admin-card__head { display: flex; align-items: center; gap: 10px; padding: 14px 20px; border-bottom: 1px solid #d9d9d9; background: #fff; }
+.cb-admin-card__drag { cursor: grab; color: #525252; font-size: 18px; letter-spacing: 2px; }
+.cb-admin-card__title { font-size: 18px; margin: 0; }
+.cb-admin-card__type { font-family: monospace; font-size: 12px; color: #525252; background: #f4f4f4; border-radius: 8px; padding: 4px 8px; }
+.cb-admin-card__badge { font-size: 12px; color: #8a6d00; background: #fff8e1; border-radius: 8px; padding: 4px 8px; }
+.cb-admin-card__spacer { flex: 1; }
+.cb-admin-card__active { font-size: 13px; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.cb-admin-card__body { display: flex; gap: 20px; padding: 20px; }
+.cb-admin-card__form { flex: 1; min-width: 0; }
+.cb-admin-card__preview { flex: 1; min-width: 0; }
+.cb-admin-field { margin-bottom: 20px; }
+.cb-admin-field__label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+.cb-admin-field__required { color: #f04840; }
+.cb-admin-field__hint { font-size: 12px; color: #525252; margin: 8px 0 0; }
+.cb-admin-field__warning { font-size: 12px; color: #8a6d00; background: #fff8e1; border-radius: 8px; padding: 8px; }
+.cb-admin-input { width: 100%; height: 44px; box-sizing: border-box; padding: 0 13px; font-size: 14px; background: #fff; border: 1px solid #d9d9d9; border-radius: 8px; }
+.cb-admin-textarea, .cb-admin-wysiwyg { height: auto; padding: 11px 13px; resize: vertical; }
+.cb-admin-color { display: flex; gap: 12px; align-items: center; }
+.cb-admin-color__picker { width: 44px; height: 44px; padding: 0; border: 1px solid #d9d9d9; border-radius: 8px; background: #fff; cursor: pointer; }
+.cb-admin-color__hex { flex: 1; }
+.cb-admin-toggle { display: flex; align-items: center; gap: 10px; font-size: 14px; cursor: pointer; }
+.cb-admin-media__preview img { max-width: 100%; max-height: 180px; border-radius: 8px; display: block; }
+.cb-admin-media__preview { margin-bottom: 12px; }
+.cb-admin-media__empty { color: #525252; font-size: 13px; }
+.cb-admin-media__file { font-size: 13px; font-weight: 700; }
+.cb-admin-media__actions { display: flex; gap: 8px; }
+.cb-admin-action { display: flex; flex-direction: column; gap: 12px; }
+.cb-admin-repeater__row { background: #fff; border: 1px solid #d9d9d9; border-radius: 8px; padding: 16px; margin-bottom: 12px; }
+.cb-admin-repeater__row-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.cb-admin-repeater__row-title { font-weight: 700; font-size: 13px; }
+.cb-admin-preview { border: 1px solid #d9d9d9; border-radius: 8px; overflow: hidden; background: #fff; }
+.cb-admin-preview__toolbar { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #f4f4f4; font-size: 12px; font-weight: 700; }
+.cb-admin-preview__viewport { overflow: hidden; position: relative; }
+.cb-admin-preview__inner { transform-origin: top left; }
+.cb-admin-preview__loading { color: #525252; padding: 20px; font-size: 13px; }
+.cb-admin-modal { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; }
+.cb-admin-modal[hidden] { display: none; }
+.cb-admin-modal__backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.5); }
+.cb-admin-modal__panel { position: relative; width: min(900px, 92vw); max-height: 84vh; overflow: auto; background: #fff; border-radius: 12px; padding: 24px; }
+.cb-admin-modal__head { display: flex; justify-content: space-between; align-items: center; }
+.cb-admin-modal__search { margin: 16px 0; }
+.cb-admin-modal__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.cb-admin-modal__type { text-align: left; background: #fafafa; border: 1px solid #d9d9d9; border-radius: 8px; padding: 16px; cursor: pointer; display: flex; flex-direction: column; gap: 8px; font-family: inherit; }
+.cb-admin-modal__type:hover { border-color: #295eff; }
+.cb-admin-modal__type strong { font-size: 14px; }
+.cb-admin-modal__type span { font-size: 12px; color: #525252; }
+@media (max-width: 992px) {
+    .cb-admin-card__body { flex-direction: column; }
+    .cb-admin-modal__grid { grid-template-columns: repeat(2, 1fr); }
+}
