@@ -3,6 +3,14 @@
 All notable changes follow Semantic Versioning. Block template changes are
 listed per block so projects can diff their template overrides.
 
+## [1.0.1] - 2026-12-22
+
+- Hotfix: demo returned 500 — in three front views directives stood
+  adjacent (`@endif@if`, `@endif@endforeach`) and Blade left an orphan
+  `endif` (ParseError). Fixed with one space between the directives in
+  `steps_new`, `timeline` and `pricing`; regression test added
+  (`BladeDirectivesTest`) so no directive may follow a word character.
+
 ## [1.0.0] - 2026-12-22
 
 - Editor UI is real: schema-generated block cards (content form + live
